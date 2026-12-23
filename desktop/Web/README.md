@@ -1,3 +1,7 @@
+# Local meadow and experiments
+
+For the current local app, follow the [project quick start](../../README.md). The original research notes below describe the experimental ViT and FastAPI workflow. The current meadow uses serve.py for photos. The private archive includes the prepared sheets for use in the app. Do not redistribute the artwork separately.
+
 # Pixel Pet
 
 Upload a photo of your cat or dog and it becomes an animated pixel pet, coloured
@@ -50,7 +54,7 @@ Open http://localhost:5173.
 ### 2. Sprite sheets (one time)
 
 The pet art is free third-party pixel art whose licences allow use in projects
-but **not redistributing the raw sprites**, so neither sheet is in this repo.
+but **not redistributing the raw sprites**, so keep the project archive private.
 Download both packs yourself and build the sheets:
 
 **Cat:** [64x64 FREE Pixel Cats animated NPC](https://last-tick.itch.io/animated-pixel-cats-64x64)
@@ -134,8 +138,8 @@ The test keys work without a webcam: hold a key and move the mouse over the stag
 
 1. **Record data**, each person separately (a different `--subject` each):
    ```bash
-   python -m vision.collect --subject loke
-   python -m vision.collect --subject sinyu
+   python -m vision.collect --subject P01
+   python -m vision.collect --subject P02
    ```
    Keys: `0`-`7` choose the gesture, `r` start/stop recording, `q` save and quit.
    Record about 300 frames of every gesture, with both hands, at different distances.
@@ -269,8 +273,8 @@ shown yet. That needs a template drawn with extra regions.
 | OpenCV, scikit-learn | Apache 2.0, BSD-3 |
 | U²-Net and IS-Net ONNX files (rembg project, evaluation only) | MIT / Apache 2.0 |
 | Oxford-IIIT Pet dataset (evaluation only) | CC BY-SA 4.0 |
-| Cat sprites: [64x64 FREE Pixel Cats animated NPC](https://last-tick.itch.io/animated-pixel-cats-64x64) by Last tick | Free for personal and commercial use; reselling or redistributing is prohibited, so `cat_sheet.png` is git-ignored |
-| Dog sprites: Pixel Pups LITE by After Shift Games | Free to use; raw sprites may not be redistributed, so `dog_sheet.png` is git-ignored |
+| Cat sprites: [64x64 FREE Pixel Cats animated NPC](https://last-tick.itch.io/animated-pixel-cats-64x64) by Last tick | Free for personal and commercial use; reselling or redistributing is prohibited, so `cat_sheet.png` is included here for private project use |
+| Dog sprites: Pixel Pups LITE by After Shift Games | Free to use; raw sprites may not be redistributed, so `dog_sheet.png` is included here for private project use |
 
 The sprites are recoloured at run time; the recoloured sheets are generated on
 your own computer and are not stored in the repo either.
