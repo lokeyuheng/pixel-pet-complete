@@ -1,0 +1,12 @@
+# Optional AI extras (all open source):
+#   - google/vit-base-patch16-224 (Apache 2.0): cat/dog + breed detection, ~350 MB
+#   - ZhengPeng7/BiRefNet_lite (MIT): background removal
+# Model weights download from Hugging Face the first time a photo is uploaded.
+-r requirements.txt
+torch
+torchvision
+transformers
+# needed by BiRefNet's model code
+timm
+kornia
+einops

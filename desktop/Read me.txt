@@ -1,0 +1,60 @@
+DESKTOP PET FOR WINDOWS
+
+Double-click Desktop Pet.exe. Extract the full ZIP first. Keep assets, source and the DLLs together.
+The cat appears above the taskbar on your primary display. It wanders, idles,
+yawns after about 20 seconds without interaction, then naps for 12–30 seconds
+before waking on its own.
+
+Click the pet or left-click the cat icon in the Windows notification area to
+turn the camera on. The icon may be under the hidden-icons arrow. Click again
+to turn the camera off. Closing the preview or clicking its Off button also
+releases the camera. Right-click the pet or tray icon to choose Cat, Dog, or Quit.
+
+Use the mirrored preview to line up your hand and the pet. Point to make it
+follow you. Move an open palm near it to stroke it. Pinch near it to pick it
+up, then open your fingers to release. Hold a fist to drop a treat, give a
+thumbs-up for a trick, or use a peace sign to dance. The preview shows the
+recognized gesture. Camera frames are processed on the device.
+
+This build uses the installed Microsoft Edge WebView2 runtime on 64-bit
+Windows, the bundled MediaPipe model, and the original project's sprites and
+pet logic. Camera use requires Windows to allow camera access for desktop apps.
+To create a shortcut, right-click Desktop Pet.exe and use Send to > Desktop
+(create shortcut), under Show more options if needed.
+
+The desktop host source is in source/DesktopPet.cs. The rendering, gesture,
+and behavior source is in assets. Run source/build.ps1 to rebuild the EXE.
+Resize the preview by dragging an edge. Click Full screen, double-click the video, or press F11 to expand. Escape returns to the window. The white ring follows the tracked hand and turns green when a gesture is recognized.
+
+TRAINED HAND RECOGNITION
+
+The camera preview shows Random Forest once the first frame has been
+processed. MediaPipe finds the hand landmarks. The original gesture_rf.joblib
+classifies them using the project feature extraction and stability filters.
+Wave an open palm sideways to greet the pet. Hold a green object over the pet
+in the preview to feed it. Switching off the camera stops the Python worker.
+Python 3.12 and the dependencies for gesture and photo processing are included.
+
+PHOTO CUSTOMIZATION
+
+Right-click the pet or tray icon and choose Customize from photo. Choose photo
+opens a saved image. For a webcam snapshot, start the camera, select Pet photo,
+then Take snapshot. Center one animal in the frame for best results.
+
+Check the suggested match, select either preview and click Use this pet.
+The app remembers the selected sprite locally. Choosing Cat or Dog in the
+tray menu resets the saved customization. The original picture is processed
+locally. Only the recolored sprite is saved by this feature.
+
+Breed predictions can be wrong, especially for cats and mixed breeds.
+The bundled SqueezeNet 1.1 ImageNet model estimates species and breed.
+The original project supplies coat matching, selected dog breed palettes
+and animated templates. All cats share one body shape and all dogs share one.
+Model and labels come from github.com/onnx/models under validated/vision/classification.
+
+OpenCV reads the default webcam directly. The FPS display measures frames
+processed by the trained recognizer. The percentage shows its current raw
+prediction. The pet responds after the original stability filter accepts a
+gesture. Preview refresh and animation may run at a different rate.
+
+Photo processing uses bundled BiRefNet Lite offline. If it cannot produce a mask, the app uses OpenCV GrabCut. The preview identifies the method. Model: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/tree/de15b22ba131738a16dff04aab8bdf8dc32e3ac1 (full precision).

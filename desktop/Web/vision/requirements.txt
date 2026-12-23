@@ -1,0 +1,8 @@
+# Python gesture system (OpenCV + MediaPipe + Random Forest)
+opencv-python
+mediapipe>=1.2
+numpy
+scikit-learn
+joblib
+matplotlib
+websockets>=13
