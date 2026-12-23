@@ -1,0 +1,16 @@
+{
+  "n": 400,
+  "species_accuracy": 0.9425,
+  "breed_top1": 0.8894009216589862,
+  "breed_top5": 0.9953917050691244,
+  "recipe_rate": 0.3605769230769231,
+  "ms_per_photo": 29.660080180183286,
+  "confusion": {
+    "cat->cat": 179,
+    "cat->unsure": 11,
+    "cat->dog": 10,
+    "dog->dog": 198,
+    "dog->unsure": 2,
+    "dog->cat": 0
+  }
+}

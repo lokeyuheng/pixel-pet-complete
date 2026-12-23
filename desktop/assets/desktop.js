@@ -1,9 +1,27 @@
-import {photoControls} from './photos.js';
+import {paint} from './icons.js';
+import {photoControls,drawPortrait} from './photos.js';
 import { Pet, WORLD, interactionDistance } from './pet/Pet.js';
 import { CAT, DOG } from './pet/species.js';
 import { Effects, drawBowl } from './pet/effects.js';
 import { Camera } from './camera.js';
-const host = window.chrome.webview;
+const host = window.pixelPet || window.chrome.webview;
+const el = id => document.getElementById(id);
+for (const icon of document.querySelectorAll('[data-icon]')) {
+  icon.className = 'icon '+icon.dataset.icon;
+  icon.setAttribute('aria-hidden','true');
+  paint(icon,icon.dataset.icon);
+}
+el('guide').onclick=()=>el('help').showModal();
+el('dismiss').onclick=()=>el('help').close();
+el('play').onclick=()=>send({kind:'start'});
+let photos;
+function displayCamera(active) {
+  el('welcome').hidden = active;
+  el('stop').hidden = !active;
+  el('view').hidden = !active;
+  photos?.controls();
+}
+displayCamera(false);
 const send = data => host.postMessage(JSON.stringify(data));
 const map = document.querySelector('#map');
 const info = document.querySelector('#status');
@@ -41,7 +59,9 @@ const world = {
 const camera = new Camera(video, (state,message) => {
   cursor.hidden = true;
   stopButton.textContent=state==='error'?'Start camera':'Turn camera off';
-  info.textContent = message;
+  displayCamera(state !== 'error');
+  info.textContent = state==='loading' ? 'Starting camera…' : state==='running' ? 'Point to lead your pet' : message;
+  if (state==='error' && !el('capture').hidden) photos.fail(message);
   metrics.textContent = '';
   if(state==='error') map.getContext('2d').clearRect(0,0,map.width,map.height);
   send({kind:'camera', state, message});
@@ -60,6 +80,15 @@ function choose(name) {
 const stopButton = document.querySelector('#stop');
 stopButton.textContent='Start camera';
 stopButton.onclick=()=>send({kind:stopButton.textContent==='Start camera'?'start':'stop'});
+const reactions = {
+  follow:'Following you', held:'Open your hand to release', petting:'Enjoying the attention',
+  dance:'Dancing', trick:'Showing off', greet:'Saying hello', eat:'Snack time', goToBowl:'Treat time',
+};
+const hints = {
+  Open_Palm:'Stroke near your pet', Pinch:'Pinch close to pick up',
+  Closed_Fist:'Hold for a treat', Pointing_Up:'Move your finger to lead',
+  Victory:'Peace sign detected', Thumb_Up:'Thumbs up', Middle_Finger:'Feeling grumpy',
+};
 function tick(width,height) {
   const now = performance.now(), dt = Math.min(.1,(now-last)/1000);
   last = now;
@@ -97,14 +126,35 @@ function tick(width,height) {
   ctx.clearRect(0,0,tile.width,tile.height);
   ctx.translate(-x,-y);
   draw(ctx);
+  if (!camera.active && !document.hidden && !el('photos').open) {
+    drawPortrait(el('portrait'),species,sheets[species.name],now);
+  }
   if (camera.active) {
     if (map.width !== width || map.height !== height) { map.width=width; map.height=height; }
-    const c=map.getContext('2d'); c.clearRect(0,0,width,height); draw(c);
+    const c=map.getContext('2d');
+    c.clearRect(0,0,width,height);
+    if (world.bowl) drawBowl(c,world.bowl.x,WORLD.ground);
+    // The desktop and camera frame can have different aspect ratios.
+    // Scale the preview in screen pixels while preserving the taskbar coordinates.
+    const scaleX = map.clientWidth / width || 1;
+    const scaleY = map.clientHeight / height || 1;
+    const size = Math.max(1, Math.min(1.5, scaleX * 1.25));
+    const margin = (species.name === 'dog' ? 31 : 22) * size / scaleX;
+    const center = Math.max(margin,Math.min(width-margin,pet.x));
+    const feet = Math.max((species.bodyH+16)*size/scaleY,pet.y);
+    c.save();
+    c.translate(center,feet);
+    c.scale(size/scaleX,size/scaleY);
+    c.translate(-pet.x,-pet.y);
+    pet.draw(c,sheets[species.name]);
+    c.restore();
+    effects.draw(c);
     cursor.hidden = !input.tracked || now-input.seenAt >= 350;
     if (!cursor.hidden) {
       cursor.style.left = (input.x*100)+'%';
       cursor.style.top = (input.y*100)+'%';
       cursor.classList.toggle('active', !!hand);
+      cursor.style.setProperty('--held',Math.min(1,fist/.8)+'turn');
     }
     if (prop) {
       c.fillStyle='#69f697';
@@ -114,13 +164,13 @@ function tick(width,height) {
     }
     if (camera.running) {
       const fresh = now-input.seenAt < 350;
-      const label = gesture === 'None' ? (fresh && input.tracked ? 'Tracking hand' : 'Show your hand') : gesture.replaceAll('_',' ');
-      const title = 'Random Forest · '+label;
+      const title = reactions[pet.state] || hints[gesture] ||
+        (fresh && input.tracked ? 'Point to lead your pet' : 'Show your hand to get started');
       if(info.textContent !== title) info.textContent = title;
       const prediction = fresh && input.tracked
         ? input.raw.replaceAll('_',' ')+' '+Math.round(input.confidence*100)+'%'
         : '—';
-      metrics.textContent = (fresh ? input.fps.toFixed(1) : '—')+' recognition FPS · Raw prediction '+prediction;
+      metrics.textContent = 'Random Forest · '+(fresh ? input.fps.toFixed(1) : '—')+' recognition FPS · Raw prediction '+prediction;
     }
   }
   send({kind:'frame',x,y,state:pet.state, image:tile.toDataURL().split(',')[1]});
@@ -132,10 +182,10 @@ async function init() {
     sheets[sp.name]=img;
   }
   const defaults = {...sheets};
-  const photos = photoControls(video,send,(name,image)=>{
+  photos = photoControls(video,send,(name,image)=>{
     sheets[name]=image;
     choose(name);
-  });
+  },defaults,camera);
   await photos.restore();
   host.addEventListener('message',({data})=>{
     if(data.op==='recognition') camera.receive(data);
@@ -143,13 +193,26 @@ async function init() {
     if(data.op==='photo') photos.result(data);
     if(data.op==='photoError') photos.fail(data.message);
     if(data.op==='fullscreen') {
-      expand.textContent = data.enabled ? 'Exit full screen (Esc)' : 'Full screen (F11)';
+      expand.title = data.enabled ? 'Exit full screen (Esc)' : 'Full screen (F11)';
+      expand.setAttribute('aria-label',expand.title);
       expand.setAttribute('aria-pressed',String(data.enabled));
     }
     if(data.op==='tick') tick(data.w,data.h);
-    if(data.op==='species') { localStorage.removeItem('customPet'); Object.assign(sheets,defaults); choose(data.name); }
+    if(data.op==='species') photos.select(data.name);
     if(data.op==='on') camera.start();
-    if(data.op==='off') { camera.stop(); metrics.textContent=''; prevHand=null; fist=0; stopButton.textContent='Start camera'; info.textContent='Camera off'; cursor.hidden=true; map.getContext('2d').clearRect(0,0,map.width,map.height); send({kind:'camera',state:'off',message:'Camera off'}); }
+    if(data.op==='off') {
+      if (data.hide) for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+      camera.stop();
+      displayCamera(false);
+      metrics.textContent='Camera off';
+      prevHand=null;
+      fist=0;
+      stopButton.textContent='Start camera';
+      info.textContent='Camera off';
+      cursor.hidden=true;
+      map.getContext('2d').clearRect(0,0,map.width,map.height);
+      send({kind:'camera',state:'off',message:'Camera off'});
+    }
   });
   send({kind:'ready'});
 }

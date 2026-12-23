@@ -4,8 +4,8 @@ Record a labelled hand-landmark dataset from your webcam.
 Each person records separately with their own --subject name, so the model can
 later be tested on a person it was NOT trained on (subject-wise evaluation).
 
-    python -m vision.collect --subject loke
-    python -m vision.collect --subject sinyu
+    python -m vision.collect --subject P01
+    python -m vision.collect --subject P02
 
 Controls (in the camera window):
     0-7    choose the gesture to record (shown on screen)
@@ -36,7 +36,7 @@ HEADER = (["subject", "session", "t", "label", "handedness", "mp_label", "mp_sco
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--subject", required=True, help="who is recording, e.g. loke")
+    ap.add_argument("--subject", required=True, help="who is recording, e.g. P01")
     ap.add_argument("--camera", type=int, default=0)
     ap.add_argument("--target", type=int, default=300, help="frames to record per gesture")
     args = ap.parse_args()

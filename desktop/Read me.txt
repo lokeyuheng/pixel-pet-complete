@@ -1,14 +1,21 @@
+PIXEL PET  /  COZY EDITION
+
+For the website, double-click Open Web Pet.cmd. It starts a local server at
+http://127.0.0.1:5188 and opens the meadow. Keep its window open while you play.
+Tap the meadow to lead the pet. My pets lets you try a photo or switch looks.
+Settings includes optional Python tracking. The built-in browser camera and
+local photo processor work independently. Each app saves its own pet.
+
 DESKTOP PET FOR WINDOWS
 
 Double-click Desktop Pet.exe. Extract the full ZIP first. Keep assets, source and the DLLs together.
 The cat appears above the taskbar on your primary display. It wanders, idles,
-yawns after about 20 seconds without interaction, then naps for 12–30 seconds
+yawns after about 20 seconds without interaction, then naps for 12â€“30 seconds
 before waking on its own.
 
-Click the pet or left-click the cat icon in the Windows notification area to
-turn the camera on. The icon may be under the hidden-icons arrow. Click again
-to turn the camera off. Closing the preview or clicking its Off button also
-releases the camera. Right-click the pet or tray icon to choose Cat, Dog, or Quit.
+Click the pet or the notification area icon to open the controls. Choose
+Start camera to enable tracking. Click the pet again or close the preview to
+release the camera. Right-click the pet or tray icon to choose Cat, Dog or Quit.
 
 Use the mirrored preview to line up your hand and the pet. Point to make it
 follow you. Move an open palm near it to stroke it. Pinch near it to pick it
@@ -28,8 +35,7 @@ Resize the preview by dragging an edge. Click Full screen, double-click the vide
 
 TRAINED HAND RECOGNITION
 
-The camera preview shows Random Forest once the first frame has been
-processed. MediaPipe finds the hand landmarks. The original gesture_rf.joblib
+Tracking details shows model statistics during play. MediaPipe finds the hand landmarks. The original gesture_rf.joblib
 classifies them using the project feature extraction and stability filters.
 Wave an open palm sideways to greet the pet. Hold a green object over the pet
 in the preview to feed it. Switching off the camera stops the Python worker.
@@ -38,12 +44,12 @@ Python 3.12 and the dependencies for gesture and photo processing are included.
 PHOTO CUSTOMIZATION
 
 Right-click the pet or tray icon and choose Customize from photo. Choose photo
-opens a saved image. For a webcam snapshot, start the camera, select Pet photo,
+opens a saved image. For a webcam snapshot, choose Start camera or Use camera,
 then Take snapshot. Center one animal in the frame for best results.
 
 Check the suggested match, select either preview and click Use this pet.
-The app remembers the selected sprite locally. Choosing Cat or Dog in the
-tray menu resets the saved customization. The original picture is processed
+The app remembers the selected sprite locally. Choosing Cat or Dog keeps your saved
+look available under My pets. The original picture is processed
 locally. Only the recolored sprite is saved by this feature.
 
 Breed predictions can be wrong, especially for cats and mixed breeds.
@@ -57,4 +63,4 @@ processed by the trained recognizer. The percentage shows its current raw
 prediction. The pet responds after the original stability filter accepts a
 gesture. Preview refresh and animation may run at a different rate.
 
-Photo processing uses bundled BiRefNet Lite offline. If it cannot produce a mask, the app uses OpenCV GrabCut. The preview identifies the method. Model: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/tree/de15b22ba131738a16dff04aab8bdf8dc32e3ac1 (full precision).
+Photo processing uses bundled BiRefNet Lite offline. If it cannot produce a mask, the app uses OpenCV GrabCut. Model: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/tree/de15b22ba131738a16dff04aab8bdf8dc32e3ac1 (full precision).

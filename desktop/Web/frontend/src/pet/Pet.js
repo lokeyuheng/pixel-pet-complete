@@ -102,7 +102,7 @@ export class Pet {
     const gestureStarted = active && g !== this.prevGesture;
     this.prevGesture = g;
 
-    if (active) this.idleTimer = 0;
+    if (active || input.events?.includes('Wave') || world.bowl) this.idleTimer = 0;
     else this.idleTimer += dt;
 
     // --- Wake up from a nap when any gesture appears ---

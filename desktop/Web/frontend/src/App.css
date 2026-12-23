@@ -1,182 +1,87 @@
-.app {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 24px 16px 48px;
+main {
+  width:min(1100px,94vw, max(740px,calc((100svh - 216px)*16/9)));
+  margin:auto;
+  padding:clamp(16px,3vh,36px) 0 8px;
 }
-
-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  letter-spacing: 0.04em;
+header, nav, h1, .actions, .bar, .heading, label, .hint {display:flex;align-items:center}
+header,.bar,.heading,label {justify-content:space-between}
+header {margin-bottom:20px}
+h1 {gap:12px}
+nav {gap:4px}
+nav button,.heading button {background:transparent;border:0;padding:10px 12px}
+nav .icon {color:var(--muted)}
+.meadow {
+  position:relative;
+  background:#a6bd62 url('/meadow.png') center / 100% 100%;
+  border-radius:16px;
+  box-shadow:0 0 0 1px #ffffff26,0 5px 0 #091712;
 }
-
-.subtitle {
-  margin: 4px 0 16px;
-  color: #b8c0d8;
+.stage {display:block;width:100%;aspect-ratio:16/9;cursor:pointer;image-rendering:pixelated;border-radius:inherit;touch-action:manipulation}
+button.expand {position:absolute;right:12px;top:12px;background:#10251ec9;border:1px solid #fff4;padding:12px}
+video {position:absolute;left:12px;top:12px;width:20%;border-radius:8px;transform:scaleX(-1);pointer-events:none}
+.bar {margin:24px 0 20px;gap:12px}
+.actions {gap:12px}
+.bar button {min-height:52px;padding:12px clamp(16px,1.6vw,28px)}
+.actions button {box-shadow:0 3px 0 #0a1814}
+.hint {gap:10px;justify-content:center;font-size:15px;color:var(--muted);text-align:center}
+.expanded {width:min(98vw,calc((100svh - 100px)*16/9));padding:8px 0}
+.expanded header,.expanded .hint {display:none}
+.expanded .bar {margin:16px 0 0}
+dialog {
+  background:#1a2d27;color:inherit;border:1px solid var(--line);border-radius:20px;
+  padding:24px;width:min(480px,94vw);max-height:90svh;box-shadow:0 12px 60px #07130f88;
 }
-
-.stage-wrap {
-  position: relative;
+dialog::backdrop {background:#061610bf}
+.heading {margin-bottom:16px}
+h2 {font-size:24px}
+.pets {display:flex;gap:8px}
+.pets button {flex:1;min-width:0;flex-direction:column;gap:0;padding:8px;position:relative}
+.pets [aria-pressed=true]::after {content:"✓";position:absolute;top:4px;right:8px;color:var(--accent)}
+.pets canvas,.draft canvas {filter:drop-shadow(0 1px 1px #fff7dd66);display:block;image-rendering:pixelated;width:min(100%,110px);margin:auto}
+dialog p,small {color:var(--muted)}
+p:empty {display:none}
+dialog .primary {margin-right:8px}
+.move {display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px}
+.move,label,details {padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+summary {cursor:pointer}
+small {display:block}
+kbd {text-align:center;border:1px solid var(--line);border-radius:4px;color:var(--accent)}
+input {width:20px;height:20px;accent-color:var(--accent)}
+select {max-width:56%}
+@media(max-width:800px) {
+  .bar button {padding:12px}
+  .actions {gap:8px}
+  nav button {padding:8px}
 }
-
-/* The canvas is tiny (256x144) and scaled up; pixelated keeps it crisp. */
-.stage {
-  display: block;
-  width: 100%;
-  aspect-ratio: 256 / 144;
-  image-rendering: pixelated;
-  border: 4px solid #2b1d1d;
-  border-radius: 8px;
-  cursor: crosshair;
-  outline: none;
+@media(max-width:700px) {
+  main,.expanded {width:94vw;padding:16px 0}
+  main:not(.expanded) {padding-top:clamp(16px,6svh,60px)}
+  .bar {flex-direction:column;align-items:stretch;margin:16px 0}
+  .actions button {flex:1;flex-direction:column;gap:4px;font-size:14px;padding:10px 0}
+  .actions .icon {height:20px;object-fit:contain}
+  .logo {height:14px}
+  .paw {width:24px}
+  h1 {gap:6px}
+  nav {gap:0}
+  nav button {font-size:14px;padding:6px}
+  nav button:not(:last-child) .icon {display:none}
+  header {margin-bottom:12px}
+  .hint {font-size:14px}
+  button.expand {right:6px;top:6px}
+  .meadow {border-radius:10px}
+  dialog {padding:16px}
 }
-
-.webcam {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 22%;
-  border: 3px solid #2b1d1d;
-  border-radius: 6px;
-  transform: scaleX(-1); /* mirror, to match the pet's world */
-}
-
-.webcam.hidden {
-  display: none;
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 14px;
-}
-
-.controls button {
-  padding: 8px 16px;
-  font: inherit;
-  font-weight: 600;
-  color: #2b1d1d;
-  background: #ffe066;
-  border: 3px solid #2b1d1d;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.controls button:hover {
-  background: #ffd23f;
-}
-
-.status-running { color: #7ee081; }
-.status-loading { color: #ffe066; }
-.status-error { color: #ff7b7b; }
-
-.error {
-  color: #ff7b7b;
-}
-
-.help {
-  margin-top: 24px;
-}
-
-.help h2 {
-  font-size: 1.1rem;
-  margin-bottom: 8px;
-}
-
-.help table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.help td,
-.help th {
-  text-align: left;
-  padding: 6px 10px;
-  border-bottom: 1px solid #3a3f58;
-}
-
-.help tr.active {
-  background: #3a3f58;
-}
-
-kbd {
-  display: inline-block;
-  min-width: 1.4em;
-  text-align: center;
-  padding: 1px 6px;
-  border: 1px solid #8890aa;
-  border-radius: 4px;
-  font-family: ui-monospace, monospace;
-}
-
-.hint {
-  color: #b8c0d8;
-  font-size: 0.9rem;
-}
-
-.upload {
-  margin-top: 24px;
-}
-
-.upload h2 {
-  font-size: 1.1rem;
-  margin-bottom: 8px;
-}
-
-.upload-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.photo {
-  width: 72px;
-  height: 72px;
-  object-fit: cover;
-  border: 3px solid #2b1d1d;
-  border-radius: 6px;
-}
-
-.upload-button {
-  padding: 8px 16px;
-  font-weight: 600;
-  color: #2b1d1d;
-  background: #7ee081;
-  border: 3px solid #2b1d1d;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.link {
-  background: none;
-  border: none;
-  color: #b8c0d8;
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-}
-
-.species-switch {
-  display: inline-flex;
-  margin-bottom: 12px;
-  border: 3px solid #2b1d1d;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.species-switch button {
-  padding: 6px 14px;
-  font: inherit;
-  font-weight: 600;
-  color: #f2f0ea;
-  background: #3a3f58;
-  border: none;
-  cursor: pointer;
-}
-
-.species-switch button.selected {
-  color: #2b1d1d;
-  background: #ffe066;
+@media(max-width:360px) {header {flex-wrap:wrap} nav {margin-left:auto}}
+@media(min-width:560px) and (max-height:520px) and (orientation:landscape) {
+  main:not(.expanded) {width:96vw;padding-top:8px}
+  main:not(.expanded) header {margin-bottom:6px}
+  main:not(.expanded) .meadow {width:min(100%,calc((100svh - 156px)*16/9));margin:auto}
+  main:not(.expanded) .bar {margin:10px auto;justify-content:center;flex-direction:row}
+  main:not(.expanded) .hint {font-size:13px}
+  main:not(.expanded) .bar button {min-height:42px;padding:6px 10px;flex-direction:row;font-size:14px}
+  .expanded .bar {margin-top:12px}
+  .expanded {width:min(96vw,calc((100svh - 92px)*16/9))}
+  .expanded .bar {flex-direction:row}
+  .expanded .actions button {flex-direction:row;padding:6px;min-height:44px}
+  .expanded .bar .primary {font-size:14px;padding:6px;min-height:44px}
 }

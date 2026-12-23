@@ -29,6 +29,7 @@ async function toggle(){
   preview.show();
   if(process.platform==='darwin' && !(await systemPreferences.askForMediaAccess('camera'))){
     wanted=false;
+    post({op:'off'});
     dialog.showErrorBox('Camera permission needed','Allow Desktop Pixel Pet in System Settings → Privacy & Security → Camera, then reopen the app.');
     return;
   }
@@ -94,7 +95,7 @@ function fullscreen(active){
 }
 function receive(event,m){
   if(event.sender===pet.webContents){
-    if(m.kind==='toggle')toggle();
+    if(m.kind==='toggle') { if(wanted)toggle(); else preview.show(); }
     if(m.kind==='menu')menu().popup();
     return;
   }
@@ -111,6 +112,7 @@ function receive(event,m){
     }
     case 'start':if(!wanted)toggle();break;
     case 'stop':stopCamera();preview.hide();break;
+    case 'endCapture':stopCamera();break;
     case 'camera':
       if(m.state==='error'){wanted=false;stopWorker();}
       tray.setToolTip('Desktop Pixel Pet · Camera '+m.state);

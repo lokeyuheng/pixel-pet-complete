@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -63,13 +63,13 @@ internal class Companion : ApplicationContext {
         menu.Items.Add("Quit", null, delegate { ExitThread(); });
         CameraItem.Enabled = false;
         Pet.ContextMenuStrip = menu;
-        Pet.MouseClick += delegate(object s, MouseEventArgs e) { if(e.Button == MouseButtons.Left) Toggle(); };
+        Pet.MouseClick += delegate(object s, MouseEventArgs e) { if(e.Button == MouseButtons.Left) ShowControls(); };
         tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         tray.Text = "Desktop Pet - camera off";
         tray.ContextMenuStrip = menu;
-        tray.MouseClick += delegate(object s, MouseEventArgs e) { if(e.Button == MouseButtons.Left) Toggle(); };
+        tray.MouseClick += delegate(object s, MouseEventArgs e) { if(e.Button == MouseButtons.Left) ShowControls(); };
         tray.Visible = true;
-        preview.Text = "Desktop Pet Camera";
+        preview.Text = "Pixel Pet";
         var available = Screen.PrimaryScreen.WorkingArea;
         preview.MinimumSize = new Size(480,390);
         preview.ClientSize = new Size(Math.Min(1000,available.Width-60),Math.Min(740,available.Height-90));
@@ -131,6 +131,7 @@ internal class Companion : ApplicationContext {
         if(kind=="photo") ProcessPhoto((string)msg["image"]);
         if(kind=="start" && !wanted) Toggle();
         if(kind=="stop") Off();
+        if(kind=="endCapture") Off(false);
         if(kind=="fullscreen" && preview.Visible) SetFullscreen(!fullscreen);
         if(kind=="escape" && fullscreen) SetFullscreen(false);
         if(kind=="camera" && (string)msg["state"]=="error") {
@@ -202,6 +203,11 @@ internal class Companion : ApplicationContext {
             Post(new {op="photoError",message=error.Message});
         }
     }
+    void ShowControls() {
+        if (wanted) { Off(); return; }
+        preview.Show();
+        preview.Activate();
+    }
     void Toggle() {
         if(!ready || exiting) return;
         if(wanted) { Off(); return; }
@@ -229,11 +235,11 @@ internal class Companion : ApplicationContext {
         Post(new {op="fullscreen", enabled});
         Web.Focus();
     }
-    void Off() {
+    void Off(bool hide = true) {
         SetFullscreen(false);
         StopRecognition();
         wanted=false; CameraItem.Text="Turn camera on"; tray.Text="Desktop Pet - camera off";
-        Post(new {op="off"}); preview.Hide();
+        Post(new {op="off", hide=hide}); if (hide) preview.Hide();
     }
     void Fatal(string message) {
         if(exiting) return;

@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 "Segoe UI",system-ui,sans-serif;
+  --surface: #243831;
+  --line: #40594d;
+  --muted: #b4c7b9;
+  --accent: #ffd479;
+  background:#12231f;
+  color:#fff7e5;
+}
+* {box-sizing:border-box}
+body,h1,h2 {margin:0}
+button, select {
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  background:var(--surface);
+  color:inherit;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 16px;
+  min-height:44px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+button:hover {background:#324c40}
+button:active {transform:translateY(1px)}
+button:disabled {opacity:.55;cursor:wait}
+:focus-visible {outline:3px solid #9ee4ff;outline-offset:3px}
+.primary {background:var(--accent);border-color:transparent;color:#302812;box-shadow:0 3px 0 #b6813b}
+.primary:hover {background:#ffe2a5}
+[aria-pressed=true] {border-color:var(--accent);background:#3b4938}
+.icon {image-rendering:pixelated;width:20px;height:auto;flex-shrink:0}
+.paw {color:var(--accent);width:36px}
+.logo {width:auto;height:21px}
+.heart {color:#ff8587}
+.treat {color:#f1bb78}
+.star {color:#ffdb72}
+.music {color:#bda5ff}
+.pointer {width:14px}
+[hidden] {display:none!important}

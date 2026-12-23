@@ -14,7 +14,7 @@ runs model checks on the Mac. The app has no Apple Developer ID or notarization.
    ~/Applications. The extracted installer folder can be discarded afterward.
 
 The pet starts with its camera off. Click the pet or the cat in the menu bar
-to toggle the camera. Allow camera access when prompted. Right-click either
+to access camera controls. Click Start camera in the pet window to begin. Allow camera access when prompted. Right-click either
 for photo customization, species selection, or Quit. The camera preview has a
 full-screen button. Escape returns to the window.
 

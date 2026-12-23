@@ -1,0 +1,4 @@
+# Evaluation scripts and tests (on top of backend/requirements-ai.txt and vision/requirements.txt)
+onnxruntime
+matplotlib
+pytest

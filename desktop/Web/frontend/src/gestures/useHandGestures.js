@@ -33,7 +33,7 @@ async function pickModelPath() {
  *   status     - 'off' | 'loading' | 'running' | 'error'
  *   error      - error message, if any
  */
-export function useHandGestures(enabled) {
+export function useHandGestures(enabled, attempt = 0) {
   const videoRef = useRef(null);
   const handRef = useRef({ gesture: null, x: 0.5, y: 0.5, seenAt: 0 });
   const [status, setStatus] = useState('off');
@@ -54,7 +54,9 @@ export function useHandGestures(enabled) {
         setError('');
 
         const vision = await FilesetResolver.forVisionTasks(WASM_PATH);
+        if (cancelled) return;
         const modelAssetPath = await pickModelPath();
+        if (cancelled) return;
         recognizer = await GestureRecognizer.createFromOptions(vision, {
           baseOptions: { modelAssetPath, delegate: 'GPU' },
           runningMode: 'VIDEO',
@@ -72,17 +74,17 @@ export function useHandGestures(enabled) {
         if (cancelled) {
           // React StrictMode runs effects twice in development: clean up the first run.
           stream.getTracks().forEach((t) => t.stop());
-          recognizer.close();
           return;
         }
 
         const video = videoRef.current;
         video.srcObject = stream;
         await video.play();
+        if (cancelled) return;
         setStatus('running');
         loop();
       } catch (err) {
-        console.error(err);
+        stream?.getTracks().forEach(track => track.stop());
         if (!cancelled) {
           setStatus('error');
           setError(err?.message || String(err));
@@ -109,7 +111,7 @@ export function useHandGestures(enabled) {
       recognizer?.close();
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [enabled]);
+  }, [enabled, attempt]);
 
   return { videoRef, handRef, status: enabled ? status : 'off', error };
 }

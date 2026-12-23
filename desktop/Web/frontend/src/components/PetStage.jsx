@@ -21,7 +21,7 @@ const CURSOR_COLOURS = {
  * The game loop lives here, outside React state: React only renders the
  * <canvas> once, then requestAnimationFrame updates and draws ~60 times a second.
  */
-export default function PetStage({ handRef, species, spriteUrl, onGestureChange }) {
+export default function PetStage({ handRef, species, spriteUrl, actionRef, onGestureChange }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -46,6 +46,26 @@ export default function PetStage({ handRef, species, spriteUrl, onGestureChange 
     let prevHand = null;
     let lastReported = null;
     let rafId = 0;
+    let action = null;
+    let target = null;
+    let waveUntil = 0;
+
+    function play(name) {
+      action = null;
+      target = null;
+      pet.idleTimer = 0;
+      if (['sleep','yawn','idleAction','greet','trick','angry'].includes(pet.state)) pet.setState('idle');
+      if (name === 'Wave') {
+        keyboard.state.events.push('Wave');
+      } else if (name === 'Treat') {
+        const x = pet.x > WORLD.w / 2 ? pet.x - 52 : pet.x + 52;
+        world.bowl = {x};
+        effects.spawn('sparkle', x, WORLD.ground - 8);
+      } else {
+        action = {name, until: performance.now() + (name === 'Victory' ? 2400 : 350)};
+      }
+    }
+    actionRef.current = play;
 
     function readInput(dt) {
       let gesture = 'None';
@@ -71,6 +91,25 @@ export default function PetStage({ handRef, species, spriteUrl, onGestureChange 
         hand = { x: cam.x * WORLD.w, y: cam.y * WORLD.h };
       }
 
+      if (keyboard.state.destination != null) {
+        target = Math.max(24, Math.min(WORLD.w - 24, keyboard.state.destination * WORLD.w));
+        keyboard.state.destination = null;
+        action = null;
+      }
+      if (gesture !== 'None' || events.length || prop) {
+        target = null;
+        action = null;
+      }
+      if (action && performance.now() < action.until) {
+        gesture = action.name;
+        hand = pet.centre;
+      } else if (target != null) {
+        if (Math.abs(pet.x - target) < 2) target = null;
+        else {
+          gesture = 'Pointing_Up';
+          hand = {x:target, y:WORLD.ground - 3};
+        }
+      }
       const handSpeed = hand && prevHand
         ? Math.hypot(hand.x - prevHand.x, hand.y - prevHand.y) / Math.max(dt, 1e-3)
         : 0;
@@ -108,9 +147,13 @@ export default function PetStage({ handRef, species, spriteUrl, onGestureChange 
       pet.update(dt, input, world);
       effects.update(dt);
 
-      if (input.gesture !== lastReported) {
-        lastReported = input.gesture;
-        onGestureChange?.(input.gesture);
+      if (input.events.includes('Wave')) waveUntil = now + 1300;
+      const reaction = {greet:'Wave', trick:'Thumb_Up', dance:'Victory', goToBowl:'Treat', eat:'Treat', sleep:'Sleep'};
+      const report = input.prop ? 'Prop' : reaction[pet.state] ||
+        (now < waveUntil ? 'Wave' : input.gesture);
+      if (report !== lastReported) {
+        lastReported = report;
+        onGestureChange?.(report);
       }
 
       draw(ctx, input);
@@ -118,14 +161,14 @@ export default function PetStage({ handRef, species, spriteUrl, onGestureChange 
     }
 
     function draw(c, input) {
-      drawBackground(c);
+      c.clearRect(0, 0, WORLD.w, WORLD.h);
       if (world.bowl) drawBowl(c, world.bowl.x, WORLD.ground);
       if (sheet.complete && sheet.naturalWidth) pet.draw(c, sheet);
       effects.draw(c);
       if (input.prop) drawProp(c, input.prop.x, input.prop.y);
 
       // hand cursor
-      if (input.hand && input.gesture !== 'None') {
+      if (input.hand && input.gesture !== 'None' && !(action && performance.now() < action.until)) {
         c.fillStyle = CURSOR_COLOURS[input.gesture] || '#ffffff';
         const x = Math.round(input.hand.x);
         const y = Math.round(input.hand.y);
@@ -140,8 +183,9 @@ export default function PetStage({ handRef, species, spriteUrl, onGestureChange 
     return () => {
       cancelAnimationFrame(rafId);
       keyboard.dispose();
+      actionRef.current = null;
     };
-  }, [handRef, species, spriteUrl, onGestureChange]);
+  }, [handRef, species, spriteUrl, actionRef, onGestureChange]);
 
   return (
     <canvas
@@ -150,6 +194,7 @@ export default function PetStage({ handRef, species, spriteUrl, onGestureChange 
       width={WORLD.w}
       height={WORLD.h}
       tabIndex={0}
+      aria-label="Pet meadow. Tap to lead your pet, use arrow keys to move or press Enter to greet."
     />
   );
 }
@@ -165,21 +210,4 @@ function drawProp(c, x, y) {
   c.fillRect(px, py, 6, 6);
   c.fillStyle = '#b8f5bf';
   c.fillRect(px + 1, py + 1, 2, 2);
-}
-
-function drawBackground(c) {
-  // sky in a few flat bands (pixel-art style, no smooth gradient)
-  const bands = ['#7fb3e8', '#8cbdec', '#9ac6ef', '#a8cff2'];
-  const bandH = WORLD.ground / bands.length;
-  bands.forEach((col, i) => {
-    c.fillStyle = col;
-    c.fillRect(0, Math.floor(i * bandH), WORLD.w, Math.ceil(bandH));
-  });
-  // ground
-  c.fillStyle = '#6cbf5a';
-  c.fillRect(0, WORLD.ground, WORLD.w, 3);
-  c.fillStyle = '#4e9a43';
-  c.fillRect(0, WORLD.ground + 3, WORLD.w, WORLD.h - WORLD.ground - 3);
-  c.fillStyle = '#8fd47d';
-  for (let x = 3; x < WORLD.w; x += 11) c.fillRect(x, WORLD.ground - 1, 1, 1);
 }

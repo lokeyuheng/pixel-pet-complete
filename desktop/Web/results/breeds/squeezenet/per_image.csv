@@ -1,0 +1,401 @@
+image,truth,pred,label,mapped,top1,top5,recipe,ms
+Maine_Coon_93,cat,cat,tiger cat,False,False,False,False,124.06059997738339
+Russian_Blue_150,cat,cat,Egyptian cat,False,False,False,False,30.132000014418736
+Sphynx_59,cat,dog,Mexican hairless,False,False,False,False,30.788900010520592
+Bengal_7,cat,cat,Egyptian cat,False,False,False,False,32.66520000761375
+Russian_Blue_72,cat,cat,Egyptian cat,False,False,False,False,31.144900014624
+Abyssinian_84,cat,cat,Egyptian cat,False,False,False,False,29.656500002602115
+Ragdoll_80,cat,cat,"Siamese cat, Siamese",False,False,False,False,29.87210001447238
+Birman_149,cat,cat,"Siamese cat, Siamese",False,False,False,False,36.5929999970831
+Ragdoll_6,cat,cat,"Siamese cat, Siamese",False,False,False,False,40.16450000926852
+British_Shorthair_10,cat,unsure,,False,False,False,False,34.756300010485575
+Maine_Coon_160,cat,cat,tiger cat,False,False,False,False,38.467399979708716
+Maine_Coon_213,cat,cat,"tabby, tabby cat",False,False,False,False,36.423099983949214
+Bengal_44,cat,unsure,,False,False,False,False,31.702400010544807
+Sphynx_222,cat,cat,Egyptian cat,False,False,False,False,38.7680999992881
+Maine_Coon_30,cat,cat,Persian cat,False,False,False,False,80.37300000432879
+Birman_23,cat,cat,"Siamese cat, Siamese",False,False,False,False,47.32349998084828
+Sphynx_156,cat,unsure,,False,False,False,False,45.756899984553456
+Birman_60,cat,cat,"Siamese cat, Siamese",False,False,False,False,68.9192000136245
+Ragdoll_182,cat,unsure,,False,False,False,False,54.922500014072284
+Persian_21,cat,cat,Persian cat,True,True,True,False,51.328100002137944
+Abyssinian_217,cat,cat,"tabby, tabby cat",False,False,False,False,51.15139999543317
+Birman_49,cat,cat,Persian cat,False,False,False,False,49.53350001596846
+Ragdoll_192,cat,dog,Chihuahua,False,False,False,True,61.47230000351556
+Bengal_171,cat,cat,Egyptian cat,False,False,False,False,43.66609998396598
+Ragdoll_119,cat,cat,"Siamese cat, Siamese",False,False,False,False,56.126699986634776
+Abyssinian_133,cat,unsure,,False,False,False,False,46.62340000504628
+Birman_146,cat,unsure,,False,False,False,False,60.926000005565584
+Bengal_10,cat,cat,tiger cat,False,False,False,False,55.678100005025044
+Maine_Coon_158,cat,cat,tiger cat,False,False,False,False,43.731800018576905
+Bengal_154,cat,cat,Egyptian cat,False,False,False,False,37.356300017563626
+Sphynx_94,cat,unsure,,False,False,False,False,33.42500000144355
+Birman_72,cat,dog,Pomeranian,False,False,False,True,36.71529999701306
+Egyptian_Mau_150,cat,cat,Egyptian cat,True,True,True,False,34.98120000585914
+British_Shorthair_139,cat,cat,tiger cat,False,False,False,False,39.23589998157695
+Sphynx_181,cat,dog,Mexican hairless,False,False,False,False,57.40640001022257
+Abyssinian_5,cat,cat,Egyptian cat,False,False,False,False,35.24310002103448
+Birman_73,cat,cat,Persian cat,False,False,False,False,32.03430000576191
+Maine_Coon_43,cat,cat,"tabby, tabby cat",False,False,False,False,34.63300000294112
+Egyptian_Mau_199,cat,cat,Egyptian cat,True,True,True,False,33.599199989112094
+Siamese_26,cat,cat,"Siamese cat, Siamese",True,True,True,False,82.03179997508414
+Ragdoll_179,cat,unsure,,False,False,False,False,38.24480000184849
+Sphynx_83,cat,cat,Egyptian cat,False,False,False,False,33.73120000469498
+Birman_43,cat,cat,Persian cat,False,False,False,False,29.864399984944612
+Maine_Coon_19,cat,cat,Persian cat,False,False,False,False,37.30409999843687
+Bengal_102,cat,cat,Egyptian cat,False,False,False,False,31.005099997855723
+Bengal_87,cat,cat,Egyptian cat,False,False,False,False,35.7642000017222
+Siamese_216,cat,cat,"Siamese cat, Siamese",True,True,True,False,42.761499993503094
+Persian_83,cat,cat,Persian cat,True,True,True,False,41.35899999528192
+Siamese_18,cat,cat,"Siamese cat, Siamese",True,True,True,False,35.3334000101313
+Persian_173,cat,cat,Persian cat,True,True,True,False,36.70559998136014
+Abyssinian_54,cat,cat,Egyptian cat,False,False,False,False,74.95410001138225
+Bengal_129,cat,cat,"tabby, tabby cat",False,False,False,False,38.359700003638864
+Abyssinian_141,cat,unsure,,False,False,False,False,40.23040001629852
+Russian_Blue_108,cat,dog,kelpie,False,False,False,False,35.18229999463074
+Egyptian_Mau_2,cat,cat,Egyptian cat,True,True,True,False,34.54219998093322
+Sphynx_24,cat,dog,Chihuahua,False,False,False,True,38.402599981054664
+Birman_69,cat,cat,"Siamese cat, Siamese",False,False,False,False,43.755599996075034
+Abyssinian_73,cat,dog,Chihuahua,False,False,False,True,40.56660001515411
+Bengal_118,cat,unsure,,False,False,False,False,43.59909999766387
+Ragdoll_26,cat,cat,"Siamese cat, Siamese",False,False,False,False,35.10530001949519
+Ragdoll_210,cat,dog,Siberian husky,False,False,False,True,35.28690000530332
+Birman_179,cat,dog,"chow, chow chow",False,False,False,True,71.22010001330636
+Persian_27,cat,cat,Persian cat,True,True,True,False,33.44010000000708
+Bombay_204,cat,dog,"pug, pug-dog",False,False,False,True,38.02860001451336
+Abyssinian_156,cat,cat,tiger cat,False,False,False,False,37.356300017563626
+British_Shorthair_137,cat,cat,Egyptian cat,False,False,False,False,34.04329999466427
+Bengal_50,cat,cat,Egyptian cat,False,False,False,False,38.0418999993708
+Bombay_13,cat,dog,schipperke,False,False,False,False,50.639199995202944
+Siamese_14,cat,cat,"Siamese cat, Siamese",True,True,True,False,28.77999999327585
+Birman_166,cat,cat,Persian cat,False,False,False,False,31.199199991533533
+Abyssinian_6,cat,cat,Egyptian cat,False,False,False,False,28.54029997251928
+Birman_25,cat,cat,"Siamese cat, Siamese",False,False,False,False,27.70140001666732
+Ragdoll_142,cat,cat,"Siamese cat, Siamese",False,False,False,False,32.88079999038018
+Persian_175,cat,cat,Persian cat,True,True,True,False,28.931599983479828
+Egyptian_Mau_73,cat,cat,Egyptian cat,True,True,True,False,56.45319999894127
+British_Shorthair_123,cat,dog,schipperke,False,False,False,False,28.252899996005
+Maine_Coon_265,cat,cat,"tabby, tabby cat",False,False,False,False,31.99349998612888
+Sphynx_245,cat,dog,Chihuahua,False,False,False,True,34.96290001203306
+Egyptian_Mau_47,cat,cat,Egyptian cat,True,True,True,False,63.93609999213368
+Sphynx_28,cat,unsure,,False,False,False,False,81.33859999361448
+Birman_171,cat,cat,"Siamese cat, Siamese",False,False,False,False,29.331699974136427
+Persian_37,cat,cat,Persian cat,True,True,True,False,26.604700018651783
+Bombay_182,cat,dog,Brabancon griffon,False,False,False,False,34.54200000851415
+Abyssinian_132,cat,cat,Egyptian cat,False,False,False,False,27.39920001477003
+Ragdoll_141,cat,cat,Persian cat,False,False,False,False,42.34719998203218
+Persian_43,cat,cat,Persian cat,True,True,True,False,63.508099992759526
+Persian_156,cat,cat,Persian cat,True,True,True,False,32.92319999309257
+Russian_Blue_20,cat,cat,"tabby, tabby cat",False,False,False,False,42.65949997352436
+Ragdoll_176,cat,dog,Pomeranian,False,False,False,True,41.973000013967976
+Egyptian_Mau_142,cat,cat,Egyptian cat,True,True,True,False,29.050699988147244
+Siamese_156,cat,cat,"Siamese cat, Siamese",True,True,True,False,45.722999988356605
+British_Shorthair_212,cat,cat,Persian cat,False,False,False,False,67.42249999660999
+Sphynx_27,cat,dog,Chihuahua,False,False,False,True,36.600699997507036
+Ragdoll_180,cat,unsure,,False,False,False,False,31.377999985124916
+Sphynx_134,cat,dog,"Ibizan hound, Ibizan Podenco",False,False,False,False,29.736700002104044
+Siamese_21,cat,cat,"Siamese cat, Siamese",True,True,True,False,36.65009999531321
+Russian_Blue_205,cat,unsure,,False,False,False,False,41.863599995849654
+Persian_88,cat,cat,Persian cat,True,True,True,False,55.0593999796547
+Bombay_26,cat,dog,Italian greyhound,False,False,False,False,27.66880000126548
+British_Shorthair_17,cat,cat,Egyptian cat,False,False,False,False,29.78339997935109
+Birman_42,cat,dog,Pomeranian,False,False,False,True,26.277199998730794
+Bengal_96,cat,unsure,,False,False,False,False,27.884799987077713
+Egyptian_Mau_76,cat,cat,Egyptian cat,True,True,True,False,31.126600020797923
+Birman_197,cat,cat,"Siamese cat, Siamese",False,False,False,False,35.02550002303906
+Siamese_66,cat,cat,"Siamese cat, Siamese",True,True,True,False,63.73400002485141
+Egyptian_Mau_176,cat,cat,Egyptian cat,True,True,True,False,32.99730000435375
+British_Shorthair_90,cat,cat,Egyptian cat,False,False,False,False,28.201800014358014
+Russian_Blue_13,cat,cat,Egyptian cat,False,False,False,False,31.2098000140395
+Birman_67,cat,cat,"Siamese cat, Siamese",False,False,False,False,27.11180000915192
+Russian_Blue_173,cat,cat,Egyptian cat,False,False,False,False,28.365000005578622
+Russian_Blue_87,cat,cat,Egyptian cat,False,False,False,False,26.97860001353547
+Persian_115,cat,cat,Persian cat,True,True,True,False,51.182600000174716
+Maine_Coon_31,cat,cat,Persian cat,False,False,False,False,30.06920000188984
+Birman_8,cat,cat,"Siamese cat, Siamese",False,False,False,False,30.713999993167818
+Sphynx_102,cat,dog,"Ibizan hound, Ibizan Podenco",False,False,False,False,28.058299998519942
+Persian_54,cat,cat,Persian cat,True,True,True,False,26.184899994404987
+Maine_Coon_244,cat,cat,Egyptian cat,False,False,False,False,24.663899996085092
+Bengal_31,cat,cat,Egyptian cat,False,False,False,False,26.010000001406297
+Maine_Coon_82,cat,cat,"tabby, tabby cat",False,False,False,False,28.21140000014566
+Siamese_73,cat,cat,"Siamese cat, Siamese",True,True,True,False,59.503600001335144
+Russian_Blue_16,cat,cat,Egyptian cat,False,False,False,False,24.770399992121384
+Siamese_131,cat,cat,"Siamese cat, Siamese",True,True,True,False,26.45720000145957
+Sphynx_171,cat,dog,Chihuahua,False,False,False,True,26.35349999764003
+Abyssinian_94,cat,unsure,,False,False,False,False,26.542299980064854
+Ragdoll_91,cat,dog,"Maltese dog, Maltese terrier, Maltese",False,False,False,True,27.700799982994795
+Maine_Coon_196,cat,unsure,,False,False,False,False,27.75810001185164
+Maine_Coon_138,cat,cat,Persian cat,False,False,False,False,45.3976999851875
+Russian_Blue_95,cat,cat,Egyptian cat,False,False,False,False,27.59490002063103
+Abyssinian_19,cat,unsure,,False,False,False,False,26.405599986901507
+Russian_Blue_100,cat,cat,Egyptian cat,False,False,False,False,26.371500018285587
+Birman_15,cat,cat,"Siamese cat, Siamese",False,False,False,False,25.505400000838563
+Russian_Blue_146,cat,cat,Egyptian cat,False,False,False,False,29.756200005067512
+Egyptian_Mau_45,cat,cat,Egyptian cat,True,True,True,False,32.88579999934882
+Egyptian_Mau_162,cat,cat,Egyptian cat,True,True,True,False,104.84169999836013
+Russian_Blue_204,cat,cat,Egyptian cat,False,False,False,False,31.115799996769056
+Maine_Coon_238,cat,dog,"Cardigan, Cardigan Welsh corgi",False,False,False,True,33.68449999834411
+Bengal_30,cat,dog,"Cardigan, Cardigan Welsh corgi",False,False,False,True,29.500700009521097
+Abyssinian_76,cat,unsure,,False,False,False,False,28.224200010299683
+Abyssinian_149,cat,cat,Egyptian cat,False,False,False,False,68.73470000573434
+Russian_Blue_198,cat,cat,Egyptian cat,False,False,False,False,29.319099994609132
+Abyssinian_95,cat,cat,"tabby, tabby cat",False,False,False,False,32.56440002587624
+Ragdoll_48,cat,cat,Persian cat,False,False,False,False,37.928300007479265
+Russian_Blue_181,cat,cat,Egyptian cat,False,False,False,False,31.132200005231425
+Sphynx_14,cat,dog,"Ibizan hound, Ibizan Podenco",False,False,False,False,32.69110000110231
+Bombay_96,cat,dog,French bulldog,False,False,False,True,56.17550000897609
+Birman_66,cat,cat,"Siamese cat, Siamese",False,False,False,False,34.27679999731481
+Maine_Coon_155,cat,cat,"tabby, tabby cat",False,False,False,False,35.66419999697246
+Egyptian_Mau_113,cat,cat,tiger cat,True,False,True,False,32.86609999486245
+Bengal_93,cat,cat,Egyptian cat,False,False,False,False,27.733800001442432
+Egyptian_Mau_11,cat,cat,Egyptian cat,True,True,True,False,28.90479998313822
+Persian_135,cat,cat,Persian cat,True,True,True,False,29.120100021827966
+British_Shorthair_29,cat,cat,Egyptian cat,False,False,False,False,52.7703000116162
+Russian_Blue_21,cat,cat,"Siamese cat, Siamese",False,False,False,False,33.530799992149696
+Ragdoll_259,cat,cat,Persian cat,False,False,False,False,32.141000003321096
+Abyssinian_182,cat,cat,Egyptian cat,False,False,False,False,29.72549997502938
+British_Shorthair_59,cat,cat,Egyptian cat,False,False,False,False,26.392700005089864
+Ragdoll_147,cat,unsure,,False,False,False,False,36.66979999979958
+Bengal_126,cat,cat,tiger cat,False,False,False,False,27.158500015502796
+Birman_158,cat,cat,"Siamese cat, Siamese",False,False,False,False,60.57699999655597
+Siamese_58,cat,cat,"Siamese cat, Siamese",True,True,True,False,26.265599997714162
+Egyptian_Mau_156,cat,cat,Egyptian cat,True,True,True,False,25.801000010687858
+Abyssinian_102,cat,cat,Egyptian cat,False,False,False,False,26.322799996705726
+Siamese_193,cat,cat,"Siamese cat, Siamese",True,True,True,False,26.833000010810792
+Sphynx_42,cat,dog,Italian greyhound,False,False,False,False,28.14460001536645
+British_Shorthair_218,cat,cat,Egyptian cat,False,False,False,False,26.742100017145276
+Bengal_175,cat,cat,"tabby, tabby cat",False,False,False,False,46.161499980371445
+Maine_Coon_7,cat,cat,Egyptian cat,False,False,False,False,29.956000013044104
+Maine_Coon_159,cat,cat,Persian cat,False,False,False,False,26.21090001775883
+Persian_168,cat,dog,Bedlington terrier,True,False,False,False,27.053099998738617
+Maine_Coon_245,cat,cat,"tabby, tabby cat",False,False,False,False,27.53699998720549
+Ragdoll_168,cat,dog,"Eskimo dog, husky",False,False,False,True,25.891600002069026
+Birman_153,cat,cat,"Siamese cat, Siamese",False,False,False,False,26.836600009119138
+Sphynx_231,cat,dog,Weimaraner,False,False,False,False,26.659300026949495
+Siamese_52,cat,cat,"Siamese cat, Siamese",True,True,True,False,49.12089998833835
+Egyptian_Mau_218,cat,cat,"tabby, tabby cat",True,False,True,False,26.393699983600527
+Bombay_88,cat,dog,kelpie,False,False,False,False,24.40080000087619
+Bombay_127,cat,cat,Egyptian cat,False,False,False,False,28.87820001342334
+Ragdoll_196,cat,dog,papillon,False,False,False,False,26.43060000264086
+Sphynx_189,cat,dog,Chihuahua,False,False,False,True,38.2990000071004
+Ragdoll_84,cat,cat,"Siamese cat, Siamese",False,False,False,False,28.488599986303598
+Abyssinian_103,cat,cat,Egyptian cat,False,False,False,False,59.86410001059994
+Siamese_175,cat,cat,"Siamese cat, Siamese",True,True,True,False,34.4088000128977
+Persian_7,cat,cat,Persian cat,True,True,True,False,31.11390001140535
+Ragdoll_186,cat,cat,"Siamese cat, Siamese",False,False,False,False,29.02749998611398
+Siamese_172,cat,cat,"Siamese cat, Siamese",True,True,True,False,30.825800000457093
+Maine_Coon_14,cat,unsure,,False,False,False,False,30.696500005433336
+Bombay_184,cat,dog,French bulldog,False,False,False,True,28.028400003677234
+British_Shorthair_109,cat,unsure,,False,False,False,False,48.90429999795742
+Bombay_178,cat,cat,Egyptian cat,False,False,False,False,27.921200002310798
+Ragdoll_185,cat,unsure,,False,False,False,False,25.910800002748147
+Bombay_47,cat,dog,Appenzeller,False,False,False,False,25.619099993491545
+Maine_Coon_203,cat,cat,tiger cat,False,False,False,False,26.715999993029982
+Maine_Coon_126,cat,cat,Egyptian cat,False,False,False,False,27.82889999798499
+Birman_46,cat,cat,"Siamese cat, Siamese",False,False,False,False,27.665600006002933
+Siamese_50,cat,cat,"Siamese cat, Siamese",True,True,True,False,62.76649999199435
+Sphynx_82,cat,cat,Egyptian cat,False,False,False,False,31.120700004976243
+Bombay_145,cat,dog,kelpie,False,False,False,False,26.607000007061288
+Sphynx_195,cat,dog,"vizsla, Hungarian pointer",False,False,False,False,27.835299988510087
+Persian_118,cat,cat,Persian cat,True,True,True,False,26.843100000405684
+Russian_Blue_9,cat,cat,Egyptian cat,False,False,False,False,29.236900008982047
+scottish_terrier_78,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,True,True,False,26.76639999845065
+leonberger_67,dog,dog,Leonberg,True,True,True,False,44.67750000185333
+chihuahua_50,dog,dog,Chihuahua,True,True,True,True,25.247500016121194
+boxer_169,dog,dog,boxer,True,True,True,False,36.49090000544675
+wheaten_terrier_140,dog,dog,soft-coated wheaten terrier,True,True,True,False,28.574900003150105
+saint_bernard_23,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,26.46910000476055
+samoyed_47,dog,dog,"Samoyed, Samoyede",True,True,True,True,24.503299995558336
+basset_hound_119,dog,dog,"basset, basset hound",True,True,True,False,28.078800009097904
+basset_hound_52,dog,dog,beagle,True,False,True,True,54.52780000632629
+leonberger_53,dog,dog,Leonberg,True,True,True,False,27.555500011658296
+miniature_pinscher_166,dog,dog,redbone,True,False,True,False,24.552299990318716
+leonberger_50,dog,dog,Leonberg,True,True,True,False,27.95930000138469
+samoyed_156,dog,dog,"Samoyed, Samoyede",True,True,True,True,28.524699999252334
+pug_4,dog,dog,"pug, pug-dog",True,True,True,True,26.500800013309345
+german_shorthaired_30,dog,dog,German short-haired pointer,True,True,True,False,25.43599999626167
+pug_32,dog,dog,"pug, pug-dog",True,True,True,True,28.79799998481758
+wheaten_terrier_199,dog,dog,"Scottish deerhound, deerhound",True,False,True,False,33.99379999609664
+american_bulldog_69,dog,dog,"Saint Bernard, St Bernard",False,False,False,False,27.060899999924004
+keeshond_169,dog,dog,keeshond,True,True,True,True,25.669199996627867
+staffordshire_bull_terrier_13,dog,dog,"Staffordshire bullterrier, Staffordshire bull terrier",True,True,True,False,25.53680000710301
+yorkshire_terrier_165,dog,dog,Yorkshire terrier,True,True,True,True,25.053499994101003
+wheaten_terrier_106,dog,dog,soft-coated wheaten terrier,True,True,True,False,24.21209999010898
+miniature_pinscher_190,dog,dog,miniature pinscher,True,True,True,False,25.61420001438819
+scottish_terrier_161,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,True,True,False,24.597899988293648
+pomeranian_153,dog,dog,keeshond,True,False,False,True,45.76660000020638
+samoyed_173,dog,dog,"Samoyed, Samoyede",True,True,True,True,25.341000000480562
+staffordshire_bull_terrier_58,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",True,False,True,False,27.06910000415519
+havanese_121,dog,dog,toy poodle,False,False,False,True,28.483500005677342
+german_shorthaired_78,dog,dog,German short-haired pointer,True,True,True,False,25.04629999748431
+shiba_inu_96,dog,dog,"Pembroke, Pembroke Welsh corgi",False,False,False,True,24.275600007968023
+american_pit_bull_terrier_76,dog,dog,Italian greyhound,True,False,True,False,24.14580000913702
+leonberger_160,dog,dog,Leonberg,True,True,True,False,25.22290000342764
+wheaten_terrier_21,dog,dog,soft-coated wheaten terrier,True,True,True,False,41.06310001225211
+wheaten_terrier_112,dog,dog,soft-coated wheaten terrier,True,True,True,False,24.80919999652542
+basset_hound_12,dog,dog,"basset, basset hound",True,True,True,False,25.69720000610687
+saint_bernard_86,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,30.292199982795864
+japanese_chin_195,dog,dog,Japanese spaniel,True,True,True,False,25.826600001892075
+pug_51,dog,dog,"pug, pug-dog",True,True,True,True,25.525399978505448
+american_bulldog_193,dog,dog,"clumber, clumber spaniel",False,False,False,False,30.548799986718222
+leonberger_120,dog,dog,Leonberg,True,True,True,False,36.00419999565929
+english_setter_20,dog,dog,"English springer, English springer spaniel",True,False,True,False,24.579399992944673
+yorkshire_terrier_40,dog,dog,Australian terrier,True,False,True,False,26.71619999455288
+samoyed_90,dog,dog,"Samoyed, Samoyede",True,True,True,True,24.055100016994402
+english_setter_86,dog,dog,English setter,True,True,True,False,24.992699996801093
+samoyed_4,dog,dog,"Samoyed, Samoyede",True,True,True,True,26.5592000214383
+wheaten_terrier_156,dog,dog,soft-coated wheaten terrier,True,True,True,False,35.28100001858547
+staffordshire_bull_terrier_196,dog,dog,"Staffordshire bullterrier, Staffordshire bull terrier",True,True,True,False,32.08720000111498
+great_pyrenees_109,dog,dog,English setter,True,False,True,False,63.383600005181506
+scottish_terrier_132,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,True,True,False,31.74060001038015
+american_bulldog_61,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",False,False,False,False,32.16020000400022
+boxer_61,dog,dog,bull mastiff,True,False,True,False,42.63640000135638
+keeshond_24,dog,dog,keeshond,True,True,True,True,33.86070000124164
+german_shorthaired_135,dog,dog,German short-haired pointer,True,True,True,False,59.53290002071299
+miniature_pinscher_174,dog,dog,redbone,True,False,True,False,35.900100017897785
+scottish_terrier_75,dog,dog,Norwich terrier,True,False,False,False,27.965000015683472
+basset_hound_135,dog,dog,"basset, basset hound",True,True,True,False,28.508699993835762
+samoyed_3,dog,dog,"Samoyed, Samoyede",True,True,True,True,32.73179999087006
+chihuahua_58,dog,dog,toy terrier,True,False,True,False,33.17440001410432
+english_cocker_spaniel_105,dog,dog,Welsh springer spaniel,True,False,True,False,31.103999994229525
+staffordshire_bull_terrier_118,dog,dog,"Staffordshire bullterrier, Staffordshire bull terrier",True,True,True,False,48.09320002095774
+yorkshire_terrier_82,dog,dog,Yorkshire terrier,True,True,True,True,31.82340000057593
+american_bulldog_93,dog,dog,Labrador retriever,False,False,False,True,32.48960000928491
+staffordshire_bull_terrier_145,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",True,False,True,False,32.4689999979455
+boxer_196,dog,dog,boxer,True,True,True,False,31.33859997615218
+boxer_5,dog,dog,boxer,True,True,True,False,28.909600019687787
+english_setter_168,dog,dog,Border terrier,True,False,True,False,56.9530000211671
+yorkshire_terrier_137,dog,dog,Australian terrier,True,False,True,False,32.578100013779476
+wheaten_terrier_58,dog,dog,soft-coated wheaten terrier,True,True,True,False,28.00069999648258
+beagle_156,dog,dog,beagle,True,True,True,True,30.116999987512827
+american_bulldog_189,dog,dog,boxer,False,False,False,False,31.30800000508316
+german_shorthaired_32,dog,dog,German short-haired pointer,True,True,True,False,28.156799991847947
+staffordshire_bull_terrier_24,dog,dog,"Staffordshire bullterrier, Staffordshire bull terrier",True,True,True,False,48.48710002261214
+american_bulldog_175,dog,dog,boxer,False,False,False,False,29.084999987389892
+newfoundland_148,dog,dog,"Newfoundland, Newfoundland dog",True,True,True,False,28.88560001156293
+saint_bernard_166,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,28.096399997593835
+chihuahua_195,dog,dog,Chihuahua,True,True,True,True,27.88979999604635
+american_pit_bull_terrier_97,dog,dog,"vizsla, Hungarian pointer",True,False,True,False,27.23909998894669
+leonberger_178,dog,dog,"German shepherd, German shepherd dog, German police dog, alsatian",True,False,False,True,30.353899986948818
+leonberger_49,dog,dog,Leonberg,True,True,True,False,56.820300000254065
+samoyed_196,dog,dog,"Samoyed, Samoyede",True,True,True,True,32.410599989816546
+english_cocker_spaniel_112,dog,dog,"cocker spaniel, English cocker spaniel, cocker",True,True,True,True,36.402199999429286
+newfoundland_160,dog,dog,flat-coated retriever,True,False,True,False,34.02260001166724
+basset_hound_5,dog,dog,"basset, basset hound",True,True,True,False,32.51859999727458
+havanese_41,dog,dog,"Tibetan terrier, chrysanthemum dog",False,False,False,False,32.1375000057742
+havanese_80,dog,dog,"Lhasa, Lhasa apso",False,False,False,True,33.82910002255812
+saint_bernard_97,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,34.865900001022965
+keeshond_71,dog,dog,keeshond,True,True,True,True,27.185199985979125
+staffordshire_bull_terrier_71,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",True,False,True,False,27.399899990996346
+english_setter_100,dog,dog,"Tibetan terrier, chrysanthemum dog",True,False,True,False,27.520100004039705
+american_bulldog_174,dog,dog,boxer,False,False,False,False,27.827900019474328
+beagle_166,dog,dog,beagle,True,True,True,True,26.793700002599508
+shiba_inu_122,dog,dog,"Eskimo dog, husky",False,False,False,True,27.178099990123883
+pug_166,dog,dog,"pug, pug-dog",True,True,True,True,34.51860000495799
+keeshond_81,dog,dog,keeshond,True,True,True,True,27.57700000074692
+wheaten_terrier_63,dog,dog,soft-coated wheaten terrier,True,True,True,False,27.251999999862164
+havanese_31,dog,dog,"Tibetan terrier, chrysanthemum dog",False,False,False,False,25.36629998940043
+beagle_34,dog,dog,beagle,True,True,True,True,27.77109999442473
+american_bulldog_33,dog,dog,bull mastiff,False,False,False,False,26.8942000111565
+german_shorthaired_21,dog,dog,German short-haired pointer,True,True,True,False,37.82800000044517
+american_bulldog_192,dog,dog,"dalmatian, coach dog, carriage dog",False,False,False,True,27.833799977088347
+chihuahua_96,dog,dog,toy terrier,True,False,True,False,25.836599990725517
+yorkshire_terrier_194,dog,dog,Yorkshire terrier,True,True,True,True,27.008399978512898
+keeshond_126,dog,dog,keeshond,True,True,True,True,26.668300008168444
+saint_bernard_22,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,39.3179000238888
+chihuahua_3,dog,dog,Chihuahua,True,True,True,True,31.581499992171302
+newfoundland_126,dog,dog,Tibetan mastiff,True,False,True,False,29.961299995193258
+chihuahua_131,dog,dog,Siberian husky,True,False,True,True,28.618999989703298
+pug_197,dog,dog,"pug, pug-dog",True,True,True,True,31.07939998153597
+shiba_inu_72,dog,unsure,,False,False,False,False,30.128099984722212
+american_bulldog_123,dog,dog,"pug, pug-dog",False,False,False,True,30.580999999074265
+shiba_inu_18,dog,dog,"Pembroke, Pembroke Welsh corgi",False,False,False,True,28.192500001750886
+keeshond_177,dog,dog,keeshond,True,True,True,True,28.42020001844503
+german_shorthaired_4,dog,dog,malinois,True,False,False,False,36.968200001865625
+keeshond_87,dog,dog,keeshond,True,True,True,True,32.18959999503568
+saint_bernard_190,dog,dog,"Boston bull, Boston terrier",True,False,False,True,29.62300000945106
+japanese_chin_150,dog,dog,Japanese spaniel,True,True,True,False,28.635599999688566
+miniature_pinscher_98,dog,dog,miniature pinscher,True,True,True,False,29.65710000717081
+havanese_118,dog,dog,miniature poodle,False,False,False,True,28.99779999279417
+japanese_chin_178,dog,dog,Blenheim spaniel,True,False,False,False,29.459900018991902
+american_bulldog_221,dog,dog,Labrador retriever,False,False,False,True,31.786000006832182
+japanese_chin_147,dog,dog,papillon,True,False,True,False,32.30950000579469
+pomeranian_112,dog,dog,Pomeranian,True,True,True,True,32.302900013746694
+pomeranian_4,dog,dog,Pomeranian,True,True,True,True,29.669699986698106
+miniature_pinscher_51,dog,dog,miniature pinscher,True,True,True,False,40.288499993039295
+miniature_pinscher_61,dog,dog,miniature pinscher,True,True,True,False,31.797800009371713
+newfoundland_67,dog,dog,Tibetan mastiff,True,False,True,False,30.002999992575496
+chihuahua_59,dog,dog,Chihuahua,True,True,True,True,31.05869999853894
+american_pit_bull_terrier_189,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",True,True,True,False,31.920300010824576
+chihuahua_75,dog,dog,Chihuahua,True,True,True,True,27.31640002457425
+miniature_pinscher_48,dog,dog,"Doberman, Doberman pinscher",True,False,True,True,28.92559999600053
+shiba_inu_123,dog,dog,basenji,False,False,False,True,30.951499997172505
+english_setter_156,dog,dog,Brittany spaniel,True,False,False,False,31.742299994220957
+english_cocker_spaniel_71,dog,dog,"cocker spaniel, English cocker spaniel, cocker",True,True,True,True,30.622899997979403
+pomeranian_100,dog,dog,Pomeranian,True,True,True,True,26.055800000904128
+leonberger_16,dog,dog,Leonberg,True,True,True,False,27.614899998297915
+great_pyrenees_67,dog,dog,Great Pyrenees,True,True,True,True,25.601000001188368
+scottish_terrier_48,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,True,True,False,26.734999992186204
+scottish_terrier_173,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,True,True,False,26.67620001011528
+yorkshire_terrier_190,dog,dog,Yorkshire terrier,True,True,True,True,28.432999999495223
+leonberger_117,dog,dog,Leonberg,True,True,True,False,25.6068000162486
+yorkshire_terrier_83,dog,dog,Yorkshire terrier,True,True,True,True,28.311700007179752
+havanese_44,dog,dog,"Maltese dog, Maltese terrier, Maltese",False,False,False,True,26.724199997261167
+saint_bernard_143,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,25.174300011713058
+samoyed_93,dog,dog,"Samoyed, Samoyede",True,True,True,True,28.53270000196062
+basset_hound_104,dog,dog,beagle,True,False,True,True,28.767299983883277
+boxer_129,dog,dog,Rhodesian ridgeback,True,False,True,False,27.827200014144182
+beagle_18,dog,dog,basenji,True,False,True,True,26.1027000087779
+newfoundland_114,dog,dog,"Newfoundland, Newfoundland dog",True,True,True,False,30.83940001670271
+boxer_101,dog,dog,boxer,True,True,True,False,29.41720001399517
+wheaten_terrier_168,dog,dog,soft-coated wheaten terrier,True,True,True,False,26.33700001752004
+beagle_38,dog,dog,beagle,True,True,True,True,28.259300015633926
+shiba_inu_145,dog,dog,"Pembroke, Pembroke Welsh corgi",False,False,False,True,35.67670000484213
+english_cocker_spaniel_173,dog,dog,English setter,True,False,True,False,27.278900000965223
+japanese_chin_112,dog,dog,Japanese spaniel,True,True,True,False,28.947900020284578
+shiba_inu_121,dog,dog,basenji,False,False,False,True,25.61830001650378
+japanese_chin_104,dog,dog,Blenheim spaniel,True,False,True,False,26.487099996302277
+english_cocker_spaniel_165,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,False,True,False,30.901100020855665
+great_pyrenees_15,dog,dog,kuvasz,True,False,True,False,28.165700001409277
+pug_55,dog,dog,"pug, pug-dog",True,True,True,True,26.493299985304475
+pomeranian_79,dog,dog,Pomeranian,True,True,True,True,25.33410000614822
+shiba_inu_89,dog,dog,"Pembroke, Pembroke Welsh corgi",False,False,False,True,30.299899983219802
+leonberger_184,dog,dog,Leonberg,True,True,True,False,29.155899974284694
+japanese_chin_71,dog,dog,Japanese spaniel,True,True,True,False,33.40899999602698
+leonberger_86,dog,dog,"German shepherd, German shepherd dog, German police dog, alsatian",True,False,True,True,35.54789998452179
+miniature_pinscher_23,dog,dog,miniature pinscher,True,True,True,False,30.068399995798245
+boxer_85,dog,dog,whippet,True,False,False,False,28.585699998075143
+german_shorthaired_18,dog,dog,German short-haired pointer,True,True,True,False,26.974900014465675
+havanese_28,dog,dog,"Tibetan terrier, chrysanthemum dog",False,False,False,False,30.396099988138303
+scottish_terrier_111,dog,dog,giant schnauzer,True,False,False,False,40.20950000267476
+beagle_176,dog,dog,beagle,True,True,True,True,32.22480000113137
+beagle_113,dog,dog,beagle,True,True,True,True,35.334100015461445
+miniature_pinscher_75,dog,dog,miniature pinscher,True,True,True,False,34.123399993404746
+english_cocker_spaniel_76,dog,dog,standard poodle,True,False,True,True,33.6918999964837
+pug_156,dog,dog,"pug, pug-dog",True,True,True,True,30.51489999052137
+havanese_100,dog,dog,"Dandie Dinmont, Dandie Dinmont terrier",False,False,False,False,31.907199998386204
+pomeranian_51,dog,dog,Pomeranian,True,True,True,True,34.843500005081296
+german_shorthaired_7,dog,dog,German short-haired pointer,True,True,True,False,27.889399993000552
+scottish_terrier_21,dog,dog,"Scotch terrier, Scottish terrier, Scottie",True,True,True,False,27.609399985522032
+great_pyrenees_134,dog,dog,Great Pyrenees,True,True,True,True,32.42009997484274
+saint_bernard_1,dog,dog,"Saint Bernard, St Bernard",True,True,True,False,36.44709999207407
+newfoundland_41,dog,dog,Tibetan mastiff,True,False,True,False,31.10649998416193
+japanese_chin_18,dog,dog,Japanese spaniel,True,True,True,False,29.2304000176955
+scottish_terrier_140,dog,dog,giant schnauzer,True,False,True,False,34.53289999742992
+basset_hound_109,dog,dog,"basset, basset hound",True,True,True,False,31.088999996427447
+english_setter_19,dog,dog,wire-haired fox terrier,True,False,True,False,32.5656000059098
+samoyed_131,dog,dog,kuvasz,True,False,False,False,30.123100004857406
+miniature_pinscher_181,dog,dog,Mexican hairless,True,False,False,False,27.943499997491017
+english_cocker_spaniel_153,dog,dog,golden retriever,True,False,True,True,35.3078999905847
+staffordshire_bull_terrier_9,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",True,False,True,False,35.45199998188764
+staffordshire_bull_terrier_41,dog,dog,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",True,False,True,False,40.39919999195263
+samoyed_202,dog,dog,"Samoyed, Samoyede",True,True,True,True,35.12700001010671
+saint_bernard_151,dog,dog,Welsh springer spaniel,True,False,True,False,29.769099986879155
+samoyed_162,dog,dog,"Samoyed, Samoyede",True,True,True,True,30.456799984676763
+basset_hound_25,dog,dog,"English springer, English springer spaniel",True,False,True,False,29.47649999987334
+pomeranian_158,dog,dog,Pomeranian,True,True,True,True,27.11620001355186
+keeshond_108,dog,dog,keeshond,True,True,True,True,31.604799994966015
+american_pit_bull_terrier_195,dog,dog,beagle,True,False,False,True,44.23499997938052
+american_pit_bull_terrier_32,dog,dog,bull mastiff,True,False,True,False,38.4390999970492
+pomeranian_188,dog,dog,Pomeranian,True,True,True,True,34.024399996269494
+pug_90,dog,dog,"pug, pug-dog",True,True,True,True,29.948799987323582

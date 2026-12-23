@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/pixelate.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{node_modules/**,dist/**,src/**,public/mediapipe/**,public/models/**,public/meadow.png}",
+      "includeFiles": "{processor/**,public/sprites/**}"
+    }
+  }
+}
