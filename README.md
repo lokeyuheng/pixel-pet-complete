@@ -2,7 +2,7 @@
 
 A cat or corgi that lives along the edge of your desktop or plays in a browser meadow. Point to lead it, pinch to carry it, or hold a fist to feed it. Choose a photo to recolour either pet.
 
-[Play online](https://pixel-pet-web.vercel.app/) · [Download the desktop apps](https://github.com/lokeyuheng/pixel-pet-complete/releases/tag/v1.0.0) · [Watch the corgi demo](demo/Pixel-Pet.mp4)
+[Play online](https://pixel-pet-web.vercel.app/) · [Download the desktop apps](https://github.com/lokeyuheng/pixel-pet-complete/releases/tag/v1.0.0) · [Watch the corgi demo](demo/Pixel-Pet.mp4) · [Reproduce the results](#reproduce-the-results)
 
 ## Start playing
 
@@ -38,7 +38,7 @@ The hosted app uses GrabCut to fit the deployment memory budget. The two version
 
 ### Hosted app
 
-Use Node.js 22.12 or newer. Run the following from the repository root.
+Use Node.js 22.12 or newer. From the [cloned repository](#reproduce-the-results) root, run the following commands.
 
 ~~~sh
 cd web
@@ -50,27 +50,92 @@ Vite serves the frontend. Use the live deployment for the hosted photo API, or u
 
 ### Local meadow and desktop builds
 
-The Windows release includes the local meadow. For development, build desktop/Web/frontend with npm ci and npm run build. Place the output in desktop/Web/frontend/dist. Run desktop/Web/serve.py using the packaged Python with its dependencies, or a compatible Python 3.12 environment. The server listens on 127.0.0.1 port 5188.
+The Windows release includes the local meadow. To run it from source, complete [steps 1 and 2](#reproduce-the-results) first. With Node.js 22.12 or newer installed, run these commands from `desktop/Web` in the same terminal.
+
+~~~sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+python serve.py
+~~~
+
+Open [the local meadow](http://127.0.0.1:5188) and keep the terminal open. The photo processor uses GrabCut unless you copy `source/birefnet.onnx` from the Windows release into `desktop/source/` before starting the server.
 
 To rebuild the Windows host, copy the three WebView2 DLLs from the Windows release into desktop, then run desktop/source/build.ps1 in Windows PowerShell. For an offline build, copy source/python, source/runtime and source/birefnet.onnx from the extracted Windows distribution to desktop/source. The [packaging script](desktop/package_apps.py) takes the Windows distribution directory, the Mac payload directory and an output directory. It reuses the supplied runtimes and built frontend. The desktop BiRefNet Lite SHA-256 is 5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333.
 
-### Research and tests
+## Reproduce the results
 
-From desktop/Web in a Python 3.12 virtual environment, install the dependencies and run the tests.
+The tests and recorded gesture experiments run without a webcam, Node.js or a desktop installer. The image experiments need additional downloads.
+
+### 1. Get the source
+
+Install Git and Python 3.12. Sign in to GitHub with an account that has access to this private repository. Use a fresh copy because the scripts overwrite local reports and the research model at `desktop/Web/vision/models/gesture_rf.joblib`.
+
+~~~sh
+git clone --branch v1.0.0 https://github.com/lokeyuheng/pixel-pet-complete.git pixel-pet-repro
+cd pixel-pet-repro/desktop/Web
+~~~
+
+Stay in `desktop/Web` for the remaining steps. Keep this guide open. The `v1.0.0` tag selects the original experiment code and input files, so the README inside that copy is older.
+
+### 2. Create a virtual environment and run the tests
+
+**Windows PowerShell**
+
+~~~powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+~~~
+
+**macOS or Linux**
+
+~~~sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+~~~
+
+**All platforms** — install the dependencies, then check for **15 passing tests**. The WebSocket test needs local port 8799.
 
 ~~~sh
 python -m pip install -r backend/requirements.txt -r vision/requirements.txt -r evaluation/requirements.txt
 python -m pytest -q tests
 ~~~
 
-The [training data](desktop/Web/data/landmarks) and [live logs](desktop/Web/results/interaction) use participant IDs P01 and P02. Training with python -m vision.train replaces the local research model and gesture results. The shipped desktop classifier is in desktop/source/vision/models. Run python evaluation/live_eval.py analyse to replay the recorded sessions. See [research notes](desktop/Web/README.md) for optional AI dependencies and dataset downloads. The Oxford-IIIT Pet images and external comparison model caches are downloaded on demand. For desktop breed evaluation, run benchmark.py then summarize_squeezenet.py from desktop/source after downloading the images.
+### 3. Reproduce gesture recognition and interaction results
 
-| Evaluation | Results |
-| --- | --- |
-| Gesture classifiers | [Subject-wise and random-frame comparisons](desktop/Web/results/gestures/report.md) |
-| Live interactions | [Latency, success and false triggers](desktop/Web/results/interaction/summary.md) |
-| Segmentation | [Four methods across 200 images](desktop/Web/results/segmentation/summary.md) |
-| Breed recognition | [SqueezeNet](desktop/Web/results/breeds/squeezenet/summary.md) and [ViT](desktop/Web/results/breeds/summary.md) |
+~~~sh
+python -m vision.train
+python evaluation/live_eval.py analyse
+~~~
+
+Training uses [4,800 labelled frames](desktop/Web/data/landmarks) from two people and seed 42. The second command replays the two saved sessions across four filter settings. It uses the predictions in the logs, so you can run it independently. Keep new recordings separate to preserve the original sample.
+
+### 4. Reproduce the photo experiments
+
+Install the extra model dependencies. The scripts download the Oxford-IIIT Pet dataset (about 800 MB) and model weights on first use. The BiRefNet evaluation loads model code from `ZhengPeng7/BiRefNet_lite` on Hugging Face.
+
+~~~sh
+python -m pip install -r backend/requirements-ai.txt
+python -X utf8 evaluation/breed_eval.py --n 400 --seed 1
+python -X utf8 ../source/benchmark.py
+python -X utf8 ../source/summarize_squeezenet.py
+python -X utf8 evaluation/segmentation_eval.py --n 200 --seed 0
+~~~
+
+Run the breed commands in order. The ViT script writes `results/breeds/per_image.csv`, which SqueezeNet reads to score the same 400 photos. Only 217 have a matching ImageNet breed label. For segmentation, confirm that GrabCut, U²-Net, IS-Net and BiRefNet all load. A `Skipping` message means the comparison is incomplete.
+
+### 5. Compare your outputs
+
+Open the files below under `desktop/Web/results/`. The links show the saved reference results. Timings vary by computer, and different library or model versions can change scores slightly.
+
+| Experiment | Output file | Reference result |
+| --- | --- | --- |
+| Random Forest | [gestures/report.md](desktop/Web/results/gestures/report.md) | Macro-F1 of 0.709 with a held-out person and 0.994 with random frames |
+| Recorded interactions | [interaction/summary.md](desktop/Web/results/interaction/summary.md) | Random Forest with default filter achieved 77% success and 6.0 false triggers per minute |
+| ViT | [breeds/summary.md](desktop/Web/results/breeds/summary.md) | 94.3% species accuracy and 88.9% top-1 breed accuracy |
+| SqueezeNet | [breeds/squeezenet/summary.md](desktop/Web/results/breeds/squeezenet/summary.md) | 85.0% species accuracy and 73.3% top-1 breed accuracy |
+| Segmentation | [segmentation/summary.md](desktop/Web/results/segmentation/summary.md) | BiRefNet mean intersection over union (IoU) of 0.967 before cleanup and 0.943 after cleanup |
+
+Use the held-out-person score to judge how well the classifier works for a new user. The random split can put nearly identical frames from the same recording in both training and testing.
 
 ## Access and attribution
 
