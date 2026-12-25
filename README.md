@@ -66,6 +66,19 @@ To rebuild the Windows host, copy the three WebView2 DLLs from the Windows relea
 
 The tests and recorded gesture experiments run without a webcam, Node.js or a desktop installer. The image experiments need additional downloads.
 
+### Execution evidence
+
+Open the [test and metric checks](docs/execution/checks.png), [gesture training output and graph](docs/execution/training.png), [interaction replay and latency graph](docs/execution/replay.png) and [SqueezeNet run](docs/execution/photo.png). The screenshots show commands from a Windows run and their output. The training and replay screenshots show excerpts. The [full experiment transcript](docs/execution/transcript.txt) includes the remaining rows. The SqueezeNet summary command writes its results to a file and exits silently.
+
+The tests, Random Forest training, two-session replay and 400-photo SqueezeNet benchmark were rerun. For ViT and segmentation, the check recalculates the reported metrics from the archived per-image predictions. The original [breed comparison](desktop/Web/results/breeds/breed_accuracy.png) and [segmentation plot](desktop/Web/results/segmentation/iou_by_method.png) accompany those results. Timing depends on hardware.
+
+To run the [metric check](docs/execution/check_results.py) from a checkout of this branch, run the following from the repository root. It also works against the released inputs if you copy the check script into the same relative location in the release checkout.
+
+~~~sh
+cd desktop/Web
+python ../../docs/execution/check_results.py
+~~~
+
 ### 1. Get the source
 
 Install Git and Python 3.12. Sign in to GitHub with an account that has access to this private repository. Use a fresh copy because the scripts overwrite local reports and the research model at `desktop/Web/vision/models/gesture_rf.joblib`.
